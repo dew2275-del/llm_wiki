@@ -49,11 +49,14 @@ Copy-Item -Recurse (Join-Path $McpRoot "dist") (Join-Path $PortableMcpRoot "dist
 Copy-Item -Recurse (Join-Path $McpRoot "node_modules") (Join-Path $PortableMcpRoot "node_modules")
 
 @"
-LLM Wiki Windows Portable
+LLM Wiki Korean Unofficial Windows Portable
 
 Run "LLM Wiki.exe" from this folder. Keep the pdfium/ and mcp-server/ folders next to the executable.
 
-This portable package does not install start-menu shortcuts or auto-update hooks. It still stores app data in the normal LLM Wiki application data directory.
+This is an unofficial Korean build and is not distributed by the upstream LLM Wiki project.
+It does not install start-menu shortcuts or auto-update hooks.
+Its app identifier is separate from the official build, so application settings are stored separately.
+Do not run the official and unofficial builds at the same time: the API port and selected Wiki folder are not isolated.
 "@ | Set-Content -Encoding UTF8 (Join-Path $PortableRoot "README-portable.txt")
 
 Compress-Archive -Path (Join-Path $PortableRoot "*") -DestinationPath $ZipPath -CompressionLevel Optimal
